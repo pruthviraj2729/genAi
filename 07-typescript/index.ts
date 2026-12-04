@@ -111,3 +111,11 @@ function greetUser(name: string, age?: number){
 
 greetUser("Pavan")
 
+// function with default parameter
+function meetUser(name:string, age=21){
+    console.log(`hi ${name} your age is ${age}`)
+
+}
+// age will be 21 if we not pass here
+meetUser("Disha")
+
