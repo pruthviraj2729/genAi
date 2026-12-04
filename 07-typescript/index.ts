@@ -150,3 +150,50 @@ let meathod: HttpMethod
 
 meathod = "DELETE"
 meathod = "POST"
+
+
+type Users = {
+    readonly _id: string,
+    name: string
+}
+
+type FetchData = {status: 200, user: Users} | { status: 401, error: string}
+
+
+function getUserData(): FetchData{
+    return {
+        status: 200,
+        user: {
+            _id: "000",
+            name: "Pruthviraj"
+        }
+    }
+}
+
+
+
+// Narrowing
+
+type Admin = {
+    name: string,
+    deleteAll: () => void
+}
+
+type TeamLead = {
+    name: string,
+    manageTeam: () => void
+}
+
+type RegularUser = {
+    name: string,
+}
+
+function perFormAction(user: Admin | TeamLead | RegularUser): void{
+    if("deleteAll" in user){
+        user.deleteAll()
+    } else if("manageTeam" in user){
+        user.manageTeam()
+    } else {
+        console.log(`hello, ${user.name}`)
+    }
+}
