@@ -128,3 +128,18 @@ function sumAll(...numbers: number[]): number{
 
 console.log(sumAll(27, 29));
 
+
+
+
+// UNION types means means a variable can hold more than one possible type of value.
+type Passcode = string | number
+
+function logPasscode(passcode:Passcode){
+    if(typeof passcode == "string"){
+        console.log(passcode.toUpperCase())
+    } else {
+        console.log(passcode)
+    }
+}
+
+logPasscode("Pruthviraj")
