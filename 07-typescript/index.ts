@@ -143,3 +143,10 @@ function logPasscode(passcode:Passcode){
 }
 
 logPasscode("Pruthviraj")
+
+// union of literal types
+type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | 23
+let meathod: HttpMethod
+
+meathod = "DELETE"
+meathod = "POST"
