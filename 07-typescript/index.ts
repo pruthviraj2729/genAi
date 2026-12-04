@@ -1,15 +1,98 @@
-// interfase:- 
-const a = 50;
+// // interfase:- 
+// const a = 50;
 
-// anotation
-const b:number = 50
+// // anotation
+// const b:number = 50
 
-// any
-const c
+// // any
+// // const c
 
-// array
-let itemsA: [9, 0, 8 , 4]
+// // array
+// let itemsA: [9, 0, 8 , 4]
 
-let itemsB: Array<number | String> =  [1, "two"]
+// let itemsB: Array<number | String> =  [1, "two"]
+
+// // read only
+// let p: readonly string[] = ["a", "b"]
+
+// // empty array 
+// let m = []
+// let embedding: number[]
+
+// // tuples
+// // use for only 2-3 varibales if have more than 3 use obejct
+// // let location: [number, number] = [1, 1];
+// // let user: [string, number] = ["hi", 1];
+
+
+// // object
+// // let user : {
+// //     name?: string,
+// //     age?: number
+// // }
+
+// // user = {
+// //     name: "pavan",
+// //     age: 21
+// // }
+
+// // if(user.name) 
+// //     console.log(user.name.toUpperCase())
+
+// // type aliases
+// // declare once use multiple times
+// type User = {
+//     readonly _id: string,
+//     name: string,
+//     age: number
+// }
+
+// let user : User
+
+// user = {
+//     _id: "000",
+//     name: "pavan",
+//     age: 21
+// }
+
+// type Product = {
+//     readonly _id : string,
+//     name: string
+// }
+
+// let product : Product
+
+// product = {
+//     _id: "000",
+//     name: "pavan"
+// }
+
+
+// functions
+// type Sum = (a: number, b:number) => number
+
+// const sum: Sum = (a,b) => {return a+b}
+
+// console.log(sum(27, 29))
+
+// sum(27, "hi")
+
+// function sum(a: number, b:number): number{
+//     return a+b;
+// }
+
+type User = {
+    name: string
+}
+
+// use void when function does not return
+function greet(user: User) : void{
+    console.log(user.name)
+}
+
+// use never when functions that never finish executing normally,
+function meet(user: User): never{
+    throw new Error(`hi error ${user.name}`)
+}
 
 
