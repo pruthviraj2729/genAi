@@ -96,3 +96,18 @@ function meet(user: User): never{
 }
 
 
+// optional parameter
+function greetUser(name: string, age?: number){
+    console.log(`hello ${name}`)
+    // prove that age is not present bcoz it is optional
+    if(age !== undefined){
+        if(age>18){
+            console.log("18")
+        } else {
+            console.log("not 18")
+        }
+    }
+}
+
+greetUser("Pavan")
+
