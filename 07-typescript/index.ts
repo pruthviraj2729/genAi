@@ -119,3 +119,12 @@ function meetUser(name:string, age=21){
 // age will be 21 if we not pass here
 meetUser("Disha")
 
+
+
+// function rest parameters
+function sumAll(...numbers: number[]): number{
+    return numbers.reduce((acc, curr) => acc+curr, 0)
+}
+
+console.log(sumAll(27, 29));
+
