@@ -386,15 +386,75 @@
 
 // keyof
 // can access keys of object
-interface User {
-    id: "101",
-    name: string
+// interface User {
+//     id: "101",
+//     name: string
+// }
+
+// // "_id" | "name" | "role"
+// type keys = keyof User
+
+// // let key: keys
+// const userKeys: keys[] = ["id", "name"]
+// console.log(userKeys)
+
+
+
+// typeof
+
+// let user = {
+//     id: "101",
+//     name: "pavan"
+// }
+// type User = typeof user
+
+
+// const
+//  freeze a value to its exact literals
+let userNames = ["pruthviraj", "disha"] as const
+
+// error
+// userNames.pop()
+
+
+
+
+// enum
+// a set of named constants.
+// enum Role{
+//     Admin = "admin",
+//     Manager = "manager",
+//     Employee = "employee"
+// }
+
+// enum JobStatus {
+//     Applied,
+//     Interview,
+//     Rejected,
+//     Offered
+// }
+
+// let ststus = JobStatus.Applied;
+// console.log(ststus)
+
+
+
+
+// GENRICS
+// Generics allow us to create reusable functions, interfaces, classes, and types that work with different data types without losing type safety.
+// first T is for It tells TypeScript, "I'll decide the type when this function is called."
+// second T is for input parameter have that type
+// third  return value must have that same type 
+function getValue<T>(value: T): T {
+    return value
 }
 
-// "_id" | "name" | "role"
-type keys = keyof User
+function getFirstElement<T>(arr: T[]): T | undefined {
+    return arr[0]
+}
 
-// let key: keys
-const userKeys: keys[] = ["id", "name"]
-console.log(userKeys)
+let first = getFirstElement(["a", "b", 1])
 
+if(typeof first === "string"){
+    console.log(first.toUpperCase())
+}
