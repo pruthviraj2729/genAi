@@ -199,51 +199,202 @@
 //     }
 // }
 
-class Admin {
-    name: string
+// class Admin {
+//     name: string
     
-    deleteAll(): void {
-        console.log(`${this.name} delete all`)
-    }
+//     deleteAll(): void {
+//         console.log(`${this.name} delete all`)
+//     }
 
-    constructor(name: string){
-        this.name = name
-    }
-}
+//     constructor(name: string){
+//         this.name = name
+//     }
+// }
 
-class Manager {
+// class Manager {
+//     name: string
+//     manageTeam(): void {
+//         console.log(`${this.name} is managing the team`)
+//     }
+
+//     constructor(name: string){
+//         this.name = name
+//     }
+// }
+
+// class Employee{
+//     name: string
+
+//     constructor(name: string){
+//         this.name = name
+//     }
+// }
+
+// function greetUser(user: Admin | Manager | Employee){
+//     if(user instanceof Admin){
+//         console.log(`hello Admin`)
+//         user.deleteAll()
+//     } 
+
+//     if(user instanceof Manager){
+//         console.log(`hello Manager`)
+//     }
+
+//     if(user instanceof Employee){
+//         console.log(`hello Employee`)
+//     }
+// }
+
+// const user = new Admin("pruthviraj")
+// greetUser(user)
+
+
+
+// // optional chaining
+// type User = {
+//     name: string;
+//     address?: {
+//         city?: string
+//     }
+// }
+
+// function cityOf(user: User | undefined){
+//     return user?.address?.city
+// }
+
+
+// nullish ??
+// a ?? b uses b only when a is null or undefined.
+// const query: {
+//     limit?: number
+// } = { limit: 0}
+
+// const a = query.limit || 10; 
+// // 10, bcoz 0 is falsy
+
+// const b = query.limit ?? 10
+// // 0 bcoz 0 is is not null or undefined
+
+// // interface and extend keyword
+// interface User {
+//     id: string,
+//     name: string
+// }
+
+// interface Mentor extends User{
+//     age: number
+// }
+
+// // let user : Mentor = {
+// //     id: "101",
+// //     name: "pruthviraj",
+// //     age: 21
+// // }
+
+
+// // The same idea with type `
+// type UserT = {
+//     id: string,
+//     name: string
+// }
+
+// type MentorT = User & {
+//     age: number
+// }
+
+// let user : MentorT
+
+
+// Interfaces support declaration merging.
+// interface User {
+//     name: string
+// }
+
+// TypeScript automatically combines them.
+// now user contains
+// interface User {
+//     age: number
+// }
+
+
+// But you cannot declare the same type alias twice.
+// type User = {
+//     name: string
+// }
+
+// type User = {
+//     age: number
+// }
+
+
+// ERROR handling interfase vs type alises
+// interface User {
+//     age: number;
+// }
+
+// TypeScript immediately gives an error because Admin cannot change the inherited age property from number to string.
+// interface Admin extends User{
+//     age: string
+// }
+
+// With intersection types:
+// type User = {
+//     age: number
+// }
+
+// // This technically creates an intersection, but age becomes never because a value cannot simultaneously be a number and a string.
+// // will give error while using
+// type Admin = User &{
+//     age: string
+// }
+
+
+
+
+// unknown
+// you receive some data from an API, but you don't know what type of data
+// let fromApi: unknown = JSON.parse('{"title":"TS"}');
+
+// // Error: 'fromApi' is of type 'unknown'
+// // fromApi.title
+
+// if(typeof fromApi === "object" && fromApi != null && "title" in fromApi){
+//     console.log(fromApi.title)
+// }
+
+
+// TypeScript doesn't know the exact type of a variable, but you know what it actually contains.
+// function fetchResponse() {
+//     return JSON.parse('{"status": "ok"}') as {status: string}
+// }
+
+// const data = fetchResponse()
+
+
+// SATISFIES
+// // checks that the object satisfies the User structure,
+// type User = {
+//     id: string,
+//     name: string
+// }
+
+// const user = {
+//     id: "101",
+//     name: "pavan"
+// } satisfies User
+
+
+// keyof
+// can access keys of object
+interface User {
+    id: "101",
     name: string
-    manageTeam(): void {
-        console.log(`${this.name} is managing the team`)
-    }
-
-    constructor(name: string){
-        this.name = name
-    }
 }
 
-class Employee{
-    name: string
+// "_id" | "name" | "role"
+type keys = keyof User
 
-    constructor(name: string){
-        this.name = name
-    }
-}
+// let key: keys
+const userKeys: keys[] = ["id", "name"]
+console.log(userKeys)
 
-function greetUser(user: Admin | Manager | Employee){
-    if(user instanceof Admin){
-        console.log(`hello Admin`)
-        user.deleteAll()
-    } 
-
-    if(user instanceof Manager){
-        console.log(`hello Manager`)
-    }
-
-    if(user instanceof Employee){
-        console.log(`hello Employee`)
-    }
-}
-
-const user = new Admin("pruthviraj")
-greetUser(user)
