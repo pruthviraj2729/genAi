@@ -1,1 +1,65 @@
 # used to manage multiple Docker containers together using a single configuration file.
+# we can define multiple services, networks, and volumes in a single file, making it easier to manage complex applications that consist of multiple containers.
+# we can have server file(code), mongodb, redis
+# Without Docker Compose, you need to run each container separately.
+# Instead of writing separate commands, define everything in one file.
+
+
+# 	Defines containers you want to run.
+# server: Your Node.js application.
+services:
+  server:
+# 	Builds an image using a Dockerfile.
+    build:
+      context: ./server
+    ports:
+    - "8080:3000"
+    networks:
+      # all containers connects them through a common network.
+      # Because containers connected to the same network can communicate with each other using their service names.
+      - production
+    environment:
+      -MONGO_URL=mongodb://mongo:27017
+      -REDIS_URL=redis://redis:6379
+
+  mongo:
+    image: mongo:9
+    # check if mongodb is working fine or not 
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s,
+      timeout: 3snw
+      retries: 3
+    networks:
+      - production
+    volumes: 
+      -mongo-data:/data/db
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - production
+    volumes:
+      - redis-data:/data
+
+  networks: 
+    production:
+    # A driver determines how Docker creates and manages network connectivity between containers.
+    # bridge:- Connects containers on the same Docker host.
+      driver: bridge
+
+# 1. MongoDB stores 100 users.
+# 2. You stop and remove the MongoDB container.
+# 3. You create a new MongoDB container.
+# Without persistent storage, your data can be lost when the container is removed.
+# with volume Docker stores database data outside the container's writable filesystem.
+  volumes:
+    mongo-data:
+    redis-data:
+
+  
