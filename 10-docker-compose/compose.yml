@@ -11,29 +11,36 @@ services:
   server:
 # 	Builds an image using a Dockerfile.
     build:
-      context: ./server
+      context: .
+      dockerfile: server/Dockerfile
     ports:
     - "8080:3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     networks:
       # all containers connects them through a common network.
       # Because containers connected to the same network can communicate with each other using their service names.
       - production
     environment:
-      -MONGO_URL=mongodb://mongo:27017
-      -REDIS_URL=redis://redis:6379
+      - MONGO_URL=mongodb://mongo:27017
+      - REDIS_URL=redis://redis:6379
 
   mongo:
     image: mongo:9
     # check if mongodb is working fine or not 
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s,
-      timeout: 3snw
+      interval: 10s
+      timeout: 3s
       retries: 3
     networks:
       - production
+    # volume is a folder manage by docker persist data even when a container is deleted or recreated. 
     volumes: 
-      -mongo-data:/data/db
+      - mongo-data:/data/db
 
   redis:
     image: redis:8
@@ -47,19 +54,19 @@ services:
     volumes:
       - redis-data:/data
 
-  networks: 
-    production:
+networks: 
+  production:
     # A driver determines how Docker creates and manages network connectivity between containers.
     # bridge:- Connects containers on the same Docker host.
-      driver: bridge
+    driver: bridge
 
 # 1. MongoDB stores 100 users.
 # 2. You stop and remove the MongoDB container.
 # 3. You create a new MongoDB container.
 # Without persistent storage, your data can be lost when the container is removed.
 # with volume Docker stores database data outside the container's writable filesystem.
-  volumes:
-    mongo-data:
-    redis-data:
+volumes:
+  mongo-data:
+  redis-data:
 
   

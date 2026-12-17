@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import ENV from "./env"
+import ENV from "./env.js"
 
 export default async function () {
     try {

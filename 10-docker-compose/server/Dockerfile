@@ -11,6 +11,8 @@ COPY . .
 
 RUN npm run build
 
+# docker build -t docker-com-img -f ./server/Dockerfile .
+
 # stage 2 (The running stage) Production
 FROM node:22-alpine AS runner
 
